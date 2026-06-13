@@ -1,7 +1,6 @@
 from flask import Flask , request ,render_template
 import pickle
-
-
+import os
 
 app = Flask(__name__)
 
@@ -14,8 +13,7 @@ def function():
 
 def my_model_prediction():
     
-    model = pickle.load(open(r'myLRmodel.pkl', "rb"))
-    
+    model = pickle.load(open(r'artifacts/myLRmodel.pkl', "rb"))
     
     data = request.form
     print(data)
